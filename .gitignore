@@ -1,0 +1,4 @@
+.env*
+results*.json
+reviews*.json
+.openai/
