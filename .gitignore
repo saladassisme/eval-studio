@@ -2,3 +2,4 @@
 results*.json
 reviews*.json
 .openai/
+artifacts/

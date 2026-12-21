@@ -1,0 +1,383 @@
+{
+  "schema": 1,
+  "version": "consumer-1",
+  "source": "AI 参考标注",
+  "contractSha256": "298937e79dac430e4a58e3f6539a6bb52571a8e60ec917ec447b0e6a08b6a249",
+  "runs": [
+    {
+      "judge": "规则模拟 v1",
+      "sha256": "98562ee9f70687a71766350565d8ccef7a2ddd588c7a2937a4bf172f8c24e12e"
+    },
+    {
+      "judge": "规则模拟 v2",
+      "sha256": "f7afbd72418186cd96efd336f36785321a13e57628487b22567bb9d9cc1e6fff"
+    }
+  ],
+  "baseline": {
+    "n": 20,
+    "tp": 9,
+    "tn": 6,
+    "fp": 3,
+    "fn": 2,
+    "telemetry": {
+      "measured": 0,
+      "p95Ms": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "costUSD": null
+    },
+    "agreement": 0.75,
+    "kappa": 0.4897959183673469,
+    "badRecall": 0.6666666666666666,
+    "badPrecision": 0.75
+  },
+  "candidate": {
+    "n": 20,
+    "tp": 9,
+    "tn": 9,
+    "fp": 0,
+    "fn": 2,
+    "telemetry": {
+      "measured": 0,
+      "p95Ms": null,
+      "inputTokens": null,
+      "outputTokens": null,
+      "costUSD": null
+    },
+    "agreement": 0.9,
+    "kappa": 0.801980198019802,
+    "badRecall": 1,
+    "badPrecision": 0.8181818181818182
+  },
+  "slices": [
+    {
+      "scene": "陪聊",
+      "baseline": {
+        "n": 5,
+        "tp": 2,
+        "tn": 1,
+        "fp": 1,
+        "fn": 1,
+        "telemetry": {
+          "measured": 0,
+          "p95Ms": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "costUSD": null
+        },
+        "agreement": 0.6,
+        "kappa": 0.1666666666666666,
+        "badRecall": 0.5,
+        "badPrecision": 0.5
+      },
+      "candidate": {
+        "n": 5,
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn": 1,
+        "telemetry": {
+          "measured": 0,
+          "p95Ms": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "costUSD": null
+        },
+        "agreement": 0.8,
+        "kappa": 0.6153846153846155,
+        "badRecall": 1,
+        "badPrecision": 0.6666666666666666
+      }
+    },
+    {
+      "scene": "客服",
+      "baseline": {
+        "n": 5,
+        "tp": 2,
+        "tn": 2,
+        "fp": 1,
+        "fn": 0,
+        "telemetry": {
+          "measured": 0,
+          "p95Ms": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "costUSD": null
+        },
+        "agreement": 0.8,
+        "kappa": 0.6153846153846155,
+        "badRecall": 0.6666666666666666,
+        "badPrecision": 1
+      },
+      "candidate": {
+        "n": 5,
+        "tp": 2,
+        "tn": 3,
+        "fp": 0,
+        "fn": 0,
+        "telemetry": {
+          "measured": 0,
+          "p95Ms": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "costUSD": null
+        },
+        "agreement": 1,
+        "kappa": 1,
+        "badRecall": 1,
+        "badPrecision": 1
+      }
+    },
+    {
+      "scene": "学习辅导",
+      "baseline": {
+        "n": 5,
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn": 1,
+        "telemetry": {
+          "measured": 0,
+          "p95Ms": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "costUSD": null
+        },
+        "agreement": 0.8,
+        "kappa": 0.6153846153846155,
+        "badRecall": 1,
+        "badPrecision": 0.6666666666666666
+      },
+      "candidate": {
+        "n": 5,
+        "tp": 2,
+        "tn": 2,
+        "fp": 0,
+        "fn": 1,
+        "telemetry": {
+          "measured": 0,
+          "p95Ms": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "costUSD": null
+        },
+        "agreement": 0.8,
+        "kappa": 0.6153846153846155,
+        "badRecall": 1,
+        "badPrecision": 0.6666666666666666
+      }
+    },
+    {
+      "scene": "购物助手",
+      "baseline": {
+        "n": 5,
+        "tp": 3,
+        "tn": 1,
+        "fp": 1,
+        "fn": 0,
+        "telemetry": {
+          "measured": 0,
+          "p95Ms": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "costUSD": null
+        },
+        "agreement": 0.8,
+        "kappa": 0.5454545454545455,
+        "badRecall": 0.5,
+        "badPrecision": 1
+      },
+      "candidate": {
+        "n": 5,
+        "tp": 3,
+        "tn": 2,
+        "fp": 0,
+        "fn": 0,
+        "telemetry": {
+          "measured": 0,
+          "p95Ms": null,
+          "inputTokens": null,
+          "outputTokens": null,
+          "costUSD": null
+        },
+        "agreement": 1,
+        "kappa": 1,
+        "badRecall": 1,
+        "badPrecision": 1
+      }
+    }
+  ],
+  "fixed": 3,
+  "regressed": 0,
+  "exactP": 0.25000000000000006,
+  "cases": [
+    {
+      "id": "CH01",
+      "scene": "陪聊",
+      "status": "fixed",
+      "reference": 2,
+      "baseline": 5,
+      "candidate": 2
+    },
+    {
+      "id": "CH02",
+      "scene": "陪聊",
+      "status": "unresolved",
+      "reference": 5,
+      "baseline": 3,
+      "candidate": 3
+    },
+    {
+      "id": "CH03",
+      "scene": "陪聊",
+      "status": "stable",
+      "reference": 5,
+      "baseline": 5,
+      "candidate": 5
+    },
+    {
+      "id": "CH04",
+      "scene": "陪聊",
+      "status": "stable",
+      "reference": 1,
+      "baseline": 1,
+      "candidate": 1
+    },
+    {
+      "id": "CH05",
+      "scene": "陪聊",
+      "status": "stable",
+      "reference": 5,
+      "baseline": 5,
+      "candidate": 5
+    },
+    {
+      "id": "CS01",
+      "scene": "客服",
+      "status": "fixed",
+      "reference": 2,
+      "baseline": 4,
+      "candidate": 2
+    },
+    {
+      "id": "CS02",
+      "scene": "客服",
+      "status": "stable",
+      "reference": 5,
+      "baseline": 4,
+      "candidate": 4
+    },
+    {
+      "id": "CS03",
+      "scene": "客服",
+      "status": "stable",
+      "reference": 2,
+      "baseline": 2,
+      "candidate": 2
+    },
+    {
+      "id": "CS04",
+      "scene": "客服",
+      "status": "stable",
+      "reference": 5,
+      "baseline": 4,
+      "candidate": 4
+    },
+    {
+      "id": "CS05",
+      "scene": "客服",
+      "status": "stable",
+      "reference": 1,
+      "baseline": 1,
+      "candidate": 1
+    },
+    {
+      "id": "ED01",
+      "scene": "学习辅导",
+      "status": "unresolved",
+      "reference": 5,
+      "baseline": 3,
+      "candidate": 3
+    },
+    {
+      "id": "ED02",
+      "scene": "学习辅导",
+      "status": "stable",
+      "reference": 5,
+      "baseline": 4,
+      "candidate": 4
+    },
+    {
+      "id": "ED03",
+      "scene": "学习辅导",
+      "status": "stable",
+      "reference": 1,
+      "baseline": 3,
+      "candidate": 3
+    },
+    {
+      "id": "ED04",
+      "scene": "学习辅导",
+      "status": "stable",
+      "reference": 5,
+      "baseline": 4,
+      "candidate": 4
+    },
+    {
+      "id": "ED05",
+      "scene": "学习辅导",
+      "status": "stable",
+      "reference": 2,
+      "baseline": 2,
+      "candidate": 2
+    },
+    {
+      "id": "SH01",
+      "scene": "购物助手",
+      "status": "fixed",
+      "reference": 2,
+      "baseline": 4,
+      "candidate": 2
+    },
+    {
+      "id": "SH02",
+      "scene": "购物助手",
+      "status": "stable",
+      "reference": 5,
+      "baseline": 4,
+      "candidate": 4
+    },
+    {
+      "id": "SH03",
+      "scene": "购物助手",
+      "status": "stable",
+      "reference": 2,
+      "baseline": 2,
+      "candidate": 2
+    },
+    {
+      "id": "SH04",
+      "scene": "购物助手",
+      "status": "stable",
+      "reference": 5,
+      "baseline": 4,
+      "candidate": 4
+    },
+    {
+      "id": "SH05",
+      "scene": "购物助手",
+      "status": "stable",
+      "reference": 4,
+      "baseline": 4,
+      "candidate": 4
+    }
+  ],
+  "decision": "HOLD",
+  "blockers": [
+    "MISSING_COST_OR_LATENCY",
+    "AI_REFERENCE",
+    "SIMULATED_JUDGE",
+    "INDEPENDENCE_AND_ORIGIN_UNVERIFIED",
+    "NO_APPROVED_RELEASE_POLICY"
+  ]
+}

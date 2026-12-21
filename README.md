@@ -23,7 +23,7 @@ python3 -m http.server 8080 --bind 127.0.0.1 --directory public
 
 ## 人工与模型
 
-在未看过示例答案的浏览器中点击人工盲评，逐条输入分数及理由。仅人工标注视图只统计已保存条目。导出报告保留分数、理由、错判和建议，列表筛选不改变分母。浏览器存储按来源隔离，换设备或清理缓存前先导出。避免把含私人备注的导出文件推送到公开仓库。
+将 http://127.0.0.1:8080/#blind 直接交给未看过报告的评审，在独立浏览器中打开，逐条输入分数及理由。仅人工标注视图只统计已保存条目。导出报告保留分数、理由、错判和建议，列表筛选不改变分母。浏览器存储按来源隔离，换设备或清理缓存前先导出。避免把含私人备注的导出文件推送到公开仓库。
 
 本地 JSON 嵌入 public/index.html 的 dataset 节点，行依次为编号、场景、提问、回答、参考分和理由。修改数据时更新 version。可在 Node 20+ 的本地终端配置 JUDGE_URL（受信任的 HTTPS Chat Completions 完整地址）、JUDGE_KEY、JUDGE_MODEL 后运行以下命令。仅在允许发送样本并承担 20 次请求费用后执行。
 
@@ -41,6 +41,24 @@ python3 -m playwright install chromium
 python3 test.py
 ```
 
-在根目录运行，测试会重拍 report.png。可用 CHROME 环境变量指定 Chromium 路径。测试使用独立浏览器上下文，输入的测试标注不进入交付数据。
+在根目录运行。设置 ARTIFACTS=artifacts 可保存截图和两份模拟报告。可用 CHROME 环境变量指定 Chromium 路径。测试使用独立浏览器上下文，输入的测试标注不进入交付数据。
 
 [Cloudflare Pages 静态部署说明](https://developers.cloudflare.com/pages/framework-guides/deploy-anything/)。连接 GitHub 仓库，选择 main，构建命令填 `exit 0`，输出目录填 `public`。发布后使用控制台分配的 https://<项目名>.pages.dev 地址。仅发布静态页，不上传密钥或本地标注。
+
+## Paired calibration audit · 2026-12-22
+
+**Research preview · HOLD.** Start at [the audit record](AUDIT.md) for scope and limitations. [Per-case evidence](evidence/synthetic-pair.json) contains only synthetic observations. No customer data or live model measurements were used.
+
+Use Node 20+ and Python 3.12. Install Playwright as above. Inspect AI is optional for the independent scorer check.
+
+```sh
+node --test core.test.mjs
+ARTIFACTS=artifacts python3 test.py
+python3 -m pip install inspect-ai==0.3.298
+python3 verify_inspect.py artifacts/baseline.json artifacts/candidate.json
+node compare.mjs artifacts/baseline.json artifacts/candidate.json > artifacts/audit.json
+```
+
+The last command intentionally exits **2** on this dataset. Exit 1 means BLOCK for a new error or any false acceptance. Exit 2 means HOLD for review. Exit 3 means invalid or incompatible evidence. There is no automatic approval. Persist the JSON even when the exit status is nonzero.
+
+For two model runs, import each results file separately into the same browser profile and export both reports with the same frozen reference labels. Pass those exports to compare.mjs. Keep exports outside Git. Imports now require a matching input and rubric snapshot. Old results without that snapshot must be regenerated. No credentials belong in the browser. The CLI defaults to zero retries. Only set JUDGE_RETRIES to 1 or 2 after authorizing the additional requests. Token counts cover successful responses only. Cost stays unknown without billing evidence.

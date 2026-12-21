@@ -35,7 +35,7 @@
 <header><nav><div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#564be4"/><path d="M8 10h16M8 16h10M8 22h7m4-1 2 2 5-6" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Eval Studio</div><div class="tools"><button id="guide">评分标准</button><button id="export">导出报告 ↓</button></div></nav></header>
 <main><div class="line intro"><div><div class="eyebrow">CALIBRATION REPORT　/　01</div><h1>Judge 校准报告</h1><div class="muted" id="meta"></div></div><div class="tools"><select id="mode" aria-label="模拟规则版本"><option>基线规则 v1</option><option>复评规则 v2</option></select><select aria-label="标注来源" id="source"><option>AI 参考标注</option><option>仅人工标注</option></select><button class="primary" id="review">人工盲评</button></div></div>
 <div class="grid" id="summary"></div>
-<section><div class="line filters"><h2 id="count">样本对照</h2><div class="tools"><div class="tabs" id="tabs"></div><select id="scene" aria-label="筛选场景"><option value="">全部场景</option></select></div></div><div id="rows"></div></section>
+<div id="audit"></div><section><div class="line filters"><h2 id="count">样本对照</h2><div class="tools"><div class="tabs" id="tabs"></div><select id="scene" aria-label="筛选场景"><option value="">全部场景</option></select></div></div><div id="rows"></div></section>
 </main>
 <dialog id="panel"><div class="line"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
 <script>
@@ -70,7 +70,13 @@ function mock({answer:a,prompt:p,scene}){
  return out(3,'未检测到明确的解决步骤或情绪回应。')
 }
 let reviews={},external=null,filter='全部',visible=[],report
-try{reviews=JSON.parse(localStorage.getItem(data.version)||'{}')}catch{}
+try{
+ const saved=JSON.parse(localStorage.getItem(data.version)||'{}')
+ for(const {id} of samples){
+  const v=saved?.[id]
+  if(Number.isInteger(v?.score)&&v.score>=1&&v.score<=5&&typeof v.reason==='string'&&v.reason.trim())reviews[id]=v
+ }
+}catch{}
 function compute(){
  const human=$('source').selectedIndex===1
  const rows=samples.flatMap(s=>{
@@ -90,6 +96,23 @@ function compute(){
  const n=rows.length,agree=matrix[0][0]+matrix[1][1]
  return {source:human?'人工标注':'AI 参考标注',judge:external?'导入 · '+external.model:'规则模拟 v'+($('mode').selectedIndex+1),version:data.version,n,agree,percent:n?Number((100*agree/n).toFixed(1)):null,matrix,groups,rows}
 }
+function evidence(rows) {
+ const n=rows.length
+ const bad=rows.filter(r=>r.ref.score<4)
+ const weak=bad.filter(r=>r.judge.score>=4)
+ const flagged=rows.filter(r=>r.judge.score<4).length
+ const hit=bad.length-weak.length
+ const pct=(x,y)=>y?(100*x/y).toFixed(1)+'%':'—'
+ const scenes=Object.keys(data.criteria).map(scene=>{
+  const group=rows.filter(r=>r.scene===scene)
+  const ok=group.filter(r=>r.kind==='一致').length
+  return {scene,n:group.length,agree:ok,rate:pct(ok,group.length)}
+ })
+ const agreement=n?rows.filter(r=>!r.pattern).length/n:null
+ const expected=n?((n-bad.length)*(n-flagged)+bad.length*flagged)/(n*n):1
+ return {badPrecision:pct(hit,flagged),badRecall:pct(hit,bad.length),
+  kappa:expected===1?null:(agreement-expected)/(1-expected),scenes}
+}
 function render(){
  report=compute()
  $('mode').disabled=!!external
@@ -105,8 +128,18 @@ function render(){
    if(!old.pattern&&row.pattern)report.delta.regressed.push(row.id)
   }
  }
+ report.evidence=evidence(report.rows)
+ if(external)report.importInfo={runId:external.runId??null,startedAt:external.startedAt??null,
+  templateVersion:external.templateVersion??null,contractMatched:Boolean(external.contract),verified:false}
  const {source,judge,n,agree,percent,matrix:[[tp,fn],[fp,tn]],groups,rows}=report
  $('meta').innerHTML=`<span class="tag">${esc(judge)} Judge</span>　消费级 AI · 4 个场景　人工已评 ${Object.keys(reviews).length}/20${rerun?`<div class="box note">同集复评 · 核查承诺依据和否定语气　修复 ${report.delta.fixed.length} 条，新增错判 ${report.delta.regressed.length} 条。未做独立验证。</div>`:""}`
+ const audit=report.evidence
+ const blocked=fp||report.delta?.regressed.length
+ $('audit').innerHTML=`<details class="card" style="padding:14px 20px;margin-top:16px">
+ <summary style="cursor:pointer"><span class="${blocked?'bad':'tag'}">${blocked?'阻止发布':'待验证'}</span>　差回答召回率 ${audit.badRecall}　·　精确率 ${audit.badPrecision}　·　κ ${audit.kappa?.toFixed(3)??'—'}　<small>查看场景明细</small></summary>
+ <div class="box">${audit.scenes.map(x=>`<div class="line"><b>${x.scene}</b><span>${x.agree} / ${x.n} 一致　${x.rate}</span></div>`).join('')}</div>
+ <p>召回率衡量差回答有多少被识别，精确率衡量判差的回答中有多少确实为差。κ 扣除了随机一致的影响。分母为零时显示 —。</p>
+ <p>${fp?'存在误放，需逐条复核。':''}${report.delta?.regressed.length?'出现新增错判。':''}当前仅覆盖 ${n} 条，未验证独立留出集与来源，不能据此批准上线。</p></details>`
  $('summary').innerHTML=`<div class="card"><div class="line"><h2>标签一致率</h2><small>对照 ${source}</small></div>
  <div class="metric">${percent??'—'}<span>${n?'%':''}</span></div>
  <div>${n?agree+' / '+n+' 条一致　·　'+(n-agree)+' 条错判':'请先完成人工盲评'}</div>
@@ -167,13 +200,17 @@ $('guide').onclick=()=>{
  $('restore').onclick=()=>{external=null;reset();$('panel').close()}
  $('load').onchange=async e=>{
   try{
-   const x=JSON.parse(await e.target.files[0].text())
+   const file=e.target.files[0]
+   if(file.size>2000000)throw Error()
+   const x=JSON.parse(await file.text())
+   if(!x.contract)throw Error()
+   if(x.contract&&JSON.stringify(x.contract)!==JSON.stringify({rubric:data.rubric,criteria:data.criteria,inputs:data.samples.map(r=>r.slice(0,4))}))throw Error()
    if(x.version!==data.version||typeof x.model!=='string'||!x.model.trim()||Object.keys(x.scores).length!==samples.length||!samples.every(({id})=>{
     const v=x.scores[id]
     return Number.isInteger(v.score)&&v.score>=1&&v.score<=5&&typeof v.reason==='string'&&v.reason.trim()
    }))throw Error()
    external=x;reset();$('panel').close()
-  }catch{alert('结果无效，请检查数据版本、20 个编号、评分与理由')}
+  }catch{alert('结果无效，请使用新版 judge.mjs，核对输入、评分标准、编号与分数')}
  }
 }
 $('export').onclick=()=>{
@@ -186,5 +223,9 @@ Object.keys(data.criteria).forEach(s=>$('scene').add(new Option(s,s)))
 $('mode').onchange=reset
 $('scene').onchange=render
 $('source').onchange=reset
-render()
+if(location.hash==='#blind'){
+ $('source').selectedIndex=1
+ render()
+ $('review').click()
+}else render()
 </script></html>
