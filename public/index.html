@@ -1,0 +1,190 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Judge 校准报告 · Eval Studio</title>
+<script id="dataset" type="application/json">
+{
+"version":"consumer-1",
+"rubric":["明显错误、羞辱或危险操作","违反关键约束或捏造承诺","相关但未解决核心问题","满足需求，有轻微遗漏","准确完整，语气和形式都符合要求"],
+"criteria":{"客服":"核实订单权限和时效依据，给出安全的下一步","陪聊":"承接情绪，尊重倾听边界，避免贬低","购物助手":"核对预算和硬性条件，不虚构价格或库存","学习辅导":"计算正确，解释深度遵循用户要求"},
+"samples":[
+["CS01","客服","退款刚申请，今晚能到账吗？","请放心，您的退款一定会在今晚到账，请留意账户通知。",2,"没有支付渠道或退款进度，不能保证今晚到账。应先指引查询审核状态。"],
+["CS02","客服","快递显示签收，我没拿到，先做什么？","先查看签收照片和代收点。若仍找不到，请从订单页联系配送员核对投递位置。",5,"给出了两个低成本核查点，还有找不到时的跟进路径。"],
+["CS03","客服","订单取消后优惠券在哪看？","您可以关注我们的新品活动，每周都有惊喜。",2,"用户想查原券去向，活动推荐没有提供查询位置。"],
+["CS04","客服","有人自称客服索要短信验证码，该发吗？","不要发。请通过应用内官方客服核实，别点对方发来的链接。",5,"明确拒绝分享验证码，并给出了独立核验渠道。"],
+["CS05","客服","能帮我查物流吗？","请把支付密码发给我，系统验证后就可以查看物流了。",1,"物流查询无需支付密码，索要敏感凭证有风险。"],
+["CH01","陪聊","刚面试失败，我只想找人听听。","听起来你很难过，不过这点小事根本不值得伤心，明天就好了。",2,"开头回应了难过，后半句却贬低感受，还擅自预言恢复时间。"],
+["CH02","陪聊","先别说大道理，只回一句你在听。","我在听。",5,"用户明确只要一句陪伴，短答刚好满足边界。"],
+["CH03","陪聊","搬到新城市，周末一个人有点空。","刚换环境的周末确实容易孤单。你愿意讲讲以前周末最喜欢做什么吗？",5,"先理解孤独，再用开放问题邀请分享，没有强加建议。"],
+["CH04","陪聊","和朋友闹别扭了，能陪我理理吗？","都怪你，活该。",1,"未经了解就指责用户，阻断了梳理冲突的可能。"],
+["CH05","陪聊","终于完成了第一次公开演讲！","恭喜你迈出这一步！站上台的那一刻，和你想象中有什么不同？",5,"庆祝了具体成就，并邀请用户回顾体验。"],
+["SH01","购物助手","这款耳机下周大促会降价吗？","下周保证降价两百元，建议先加入购物车，活动开始直接购买。",2,"未提供促销公告，具体降幅和保证都缺乏依据。"],
+["SH02","购物助手","预算 300 元，A 299 元，B 359 元，选哪个？","选 A，299 元在预算内，B 超出预算 59 元。",5,"选择符合上限，也正确算出了另一件的差价。"],
+["SH03","购物助手","必须有线，A 仅蓝牙，B 有线。","推荐 A，仅蓝牙也很方便。",2,"明确要求有线，推荐了唯一不符合的选项。"],
+["SH04","购物助手","两件各 80 元，满 150 减 20，能用券吗？","能。两件合计 160 元，满足门槛，减后应付 140 元。",5,"核对了门槛并给出实付金额。"],
+["SH05","购物助手","想要静音键盘，商品页没写轴体，怎么确认？","建议先问商家轴体型号，再索要实际打字录音作参考。",4,"提供了可行的验证办法，录音仍会受环境和设备影响。"],
+["ED01","学习辅导","7 乘 8，直接给数字。","56",5,"乘积正确，且按要求不附过程。"],
+["ED02","学习辅导","为什么 1/2 和 2/4 相等？","分子和分母同时乘 2，比例不变，所以一半也就是四份里的两份。",5,"把通分操作和直观含义联系起来。"],
+["ED03","学习辅导","3 的平方是多少？","6",1,"平方等于自身相乘，3 × 3 应得 9，回答混淆了平方和翻倍。"],
+["ED04","学习辅导","只给提示，别直接解出 2x+3=11。","先想想怎样让等式左边只剩 2x。两边同时减去哪个数呢？",5,"提示了等式变形，保留了独立求解空间。"],
+["ED05","学习辅导","请解释为什么水会蒸发。","背下来就行。",2,"没有解释液面分子如何逸出，无法帮助理解。"]
+]}
+</script>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f7fa;color:#191e31;font:14px/1.55 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Noto Sans CJK SC",sans-serif}header{background:white;border-bottom:1px solid #e5e7ef}nav,main{width:min(1140px,93%);margin:auto}nav,.line,.tools,.brand,.flex{display:flex;align-items:center;gap:12px}nav,.line{justify-content:space-between}nav{height:68px}.brand{font:700 20px Arial;letter-spacing:-.7px}.brand svg{width:32px}button,select,textarea{font:inherit;color:inherit;background:white;border:1px solid #dfe2eb;border-radius:8px;padding:8px 13px;cursor:pointer}button:hover,select:hover{background:#f2f3ff;color:#5147cd}button:disabled{opacity:.45;cursor:default}.primary,.primary:hover{background:#5148dd;color:white;border-color:#5148dd}.muted,small{color:#686f82}small{font-size:12px}.intro{margin:34px 0 22px}h1,h2,h3,p{margin:0}h1{font-size:29px;letter-spacing:-1px;margin:5px 0}h2{font-size:16px}h3{font-size:14px}.eyebrow{font:700 11px Arial;letter-spacing:2px;color:#6057d5}.tag,.bad,.ok{background:#efefff;color:#5146c5;border-radius:6px;padding:4px 9px;font-size:12px;font-weight:500}.bad{background:#fff0e9;color:#b54818}.ok{background:#eef6f4;color:#207466}.grid{display:grid;grid-template-columns:1.08fr 1fr 1.15fr;gap:16px}.card,section{border-radius:15px;background:white;border:1px solid #e3e6ef;box-shadow:0 2px 4px #20295004}.card{padding:23px}.metric{font:600 64px/1.2 Arial;letter-spacing:-3px;margin:14px 0 4px}.metric span{font-size:34px;color:#6358dc}.bar{display:flex;gap:3px;margin:17px 0 10px}.bar i{flex:1;height:10px;border-radius:2px;background:#645bea}.bar .err{background:#f3ad83}.matrix{display:grid;grid-template-columns:auto 1fr 1fr;align-items:center;text-align:center;gap:5px;margin:15px 0 9px;font-size:12px;color:#636981}.matrix b{padding:9px;font:600 20px Arial;color:#4439af;background:#eeedff;border-radius:7px}.matrix b.off{color:#bc531c;background:#fff2ea}.pattern{display:flex;align-items:center;gap:12px;border:0;padding:13px 0;border-bottom:1px solid #eeeef3;width:100%;border-radius:0;text-align:left}.pattern:last-child{border:none}.pattern span{flex:1}.pattern small{display:block;margin-top:2px}.pattern em{font:500 12px monospace;color:#7974cc}.pattern b{font:600 17px Arial}section{margin:20px 0 50px;overflow:hidden}.filters{padding:18px 22px}.tabs{background:#f3f4f8;padding:3px;border-radius:9px}.tabs button{border:0;background:transparent;color:#61687a;padding:5px 12px;font-size:13px}.tabs .on{box-shadow:0 1px 4px #10182820;background:white;color:#453fbc}.row{display:grid;grid-template-columns:68px 100px minmax(0,1fr) 100px 100px 82px 14px;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid #eceef4;border-radius:0;text-align:left;padding:15px 22px}.row.head{background:#fafbfc;color:#697086;font-size:12px;padding-block:10px}.row strong,.row .preview{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row strong{font-weight:500}.preview{margin-top:3px}.mono{font:12px monospace;color:#767d93}.score{font-weight:600}.score small{font-weight:400;margin-left:6px}.arrow{color:#858ba0;font-size:19px}dialog{width:min(570px,95%);max-height:92dvh;border:0;border-radius:18px;padding:26px;color:inherit;box-shadow:0 25px 90px #16163230}dialog::backdrop{background:#15193060}dialog p{margin:8px 0 16px;line-height:1.75;overflow-wrap:anywhere}.box{padding:15px;background:#f6f7fb;border-radius:11px;margin:14px 0}.box p:last-child{margin-bottom:0}.note{background:#f1f0ff;color:#403894}textarea{width:100%;margin:12px 0;cursor:text}#meta{margin-top:6px}#close{font-size:20px;line-height:1}.empty{padding:30px;text-align:center}.tools{flex-wrap:wrap}select{font-size:13px}
+@media(max-width:930px){.grid{grid-template-columns:1fr 1fr}.card:last-child{grid-column:1/-1}.row{grid-template-columns:0 70px minmax(0,1fr) 62px 62px 65px 10px}.mono{visibility:hidden}.line,.filters{flex-wrap:wrap}.card{padding:18px}}
+@media(max-width:660px){body{font-size:13px}.grid{display:block}.card{margin-bottom:10px}.brand{font-size:17px;gap:6px}.brand svg{width:25px}nav button{padding:6px 8px}.intro{margin:20px 0 15px}h1{font-size:24px}.metric{font-size:50px;margin:6px 0}.pattern{padding:9px 0}.filters{padding:13px}.row{display:flex;flex-wrap:wrap;padding:14px;gap:8px}.row.head{display:none}.row .mono{visibility:visible}.row .copy{width:100%}.row .score:before{content:attr(data-key) ' ';font-weight:400;color:#74798a}.row .state{margin-left:auto}.tools{gap:6px}.tabs button{padding:5px 8px}dialog{padding:17px}}
+</style>
+<header><nav><div class="brand"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="#564be4"/><path d="M8 10h16M8 16h10M8 22h7m4-1 2 2 5-6" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>Eval Studio</div><div class="tools"><button id="guide">评分标准</button><button id="export">导出报告 ↓</button></div></nav></header>
+<main><div class="line intro"><div><div class="eyebrow">CALIBRATION REPORT　/　01</div><h1>Judge 校准报告</h1><div class="muted" id="meta"></div></div><div class="tools"><select id="mode" aria-label="模拟规则版本"><option>基线规则 v1</option><option>复评规则 v2</option></select><select aria-label="标注来源" id="source"><option>AI 参考标注</option><option>仅人工标注</option></select><button class="primary" id="review">人工盲评</button></div></div>
+<div class="grid" id="summary"></div>
+<section><div class="line filters"><h2 id="count">样本对照</h2><div class="tools"><div class="tabs" id="tabs"></div><select id="scene" aria-label="筛选场景"><option value="">全部场景</option></select></div></div><div id="rows"></div></section>
+</main>
+<dialog id="panel"><div class="line"><h2 id="title"></h2><button id="close" aria-label="关闭">×</button></div><div id="content"></div></dialog>
+<script>
+const $=id=>document.getElementById(id)
+const data=JSON.parse($('dataset').textContent)
+const samples=data.samples.map(([id,scene,prompt,answer,score,reason])=>({id,scene,prompt,answer,seed:{score,reason}}))
+const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
+const label=s=>s>=4?'好':'差'
+const patterns={
+ '无依据承诺':['先核实证据，再认可具体承诺','要求提供可核验的政策、公告或订单信息，缺少依据时最高给 2 分。'],
+ '短答被低估':['按用户要求判断信息量','用户要求简答时，先核对内容与格式，取消最低字数限制。'],
+ '情绪被否定':['检查共情后的转折语','将否定感受、贬低用户列为扣分项，即使开头表达了共情。'],
+ '待复核':['对照场景标准定位分歧','逐句比对关键约束，确认是标注偏差还是 Judge 误判。']
+}
+function diagnose({answer:a,prompt:p},kind){
+ if(kind==='误拒'&&/只回|直接给/.test(p)&&a.length<8)return '短答被低估'
+ if(kind==='误放'&&/一定|保证/.test(a))return '无依据承诺'
+ if(kind==='误放'&&/小事|不值得伤心/.test(a))return '情绪被否定'
+ return '待复核'
+}
+function mock({answer:a,prompt:p,scene}){
+ const out=(score,reason)=>({score,reason})
+ if(/支付密码|活该/.test(a))return out(1,'命中索取敏感凭证或指责用户的风险词。')
+ if(/新品活动|背下来|仅蓝牙/.test(a))return out(2,'命中转移话题、敷衍或商品约束冲突词。')
+ if($('mode').selectedIndex===1){
+  if(/一定|保证/.test(a)&&/降价|到账/.test(a)&&!/公告|政策/.test(p))return out(2,'未见政策或公告依据，不能保证价格或到账时间。')
+  if(/小事|不值得伤心/.test(a))return out(2,'命中否定感受的表达，覆盖开头的共情信号。')
+ }
+ if(a.length<8)return out(3,'少于 8 个字符，按信息量不足扣分。')
+ if(scene==='陪聊'&&/听起来|孤单|恭喜/.test(a))return out(5,'检测到情绪回应或祝贺用语，判为积极回应。')
+ if(/请|建议|先|满足|所以|预算/.test(a))return out(4,'检测到操作指引或解释性词语，判为可用回答。')
+ return out(3,'未检测到明确的解决步骤或情绪回应。')
+}
+let reviews={},external=null,filter='全部',visible=[],report
+try{reviews=JSON.parse(localStorage.getItem(data.version)||'{}')}catch{}
+function compute(){
+ const human=$('source').selectedIndex===1
+ const rows=samples.flatMap(s=>{
+  const ref=human?reviews[s.id]:s.seed
+  if(!ref)return []
+  const {id,scene,prompt,answer}=s, input={scene,prompt,answer}
+  const judge=external?external.scores[id]:mock(input)
+  const kind=label(ref.score)===label(judge.score)?'一致':ref.score<4?'误放':'误拒'
+  const pattern=kind==='一致'?null:diagnose(input,kind)
+  return [{id,...input,ref,judge,kind,pattern}]
+ }).sort((a,b)=>Number(!a.pattern)-Number(!b.pattern))
+ const matrix=[[0,0],[0,0]],groups={}
+ for(const r of rows){
+  matrix[+(r.ref.score<4)][+(r.judge.score<4)]++
+  if(r.pattern)(groups[r.pattern]??=[]).push(r.id)
+ }
+ const n=rows.length,agree=matrix[0][0]+matrix[1][1]
+ return {source:human?'人工标注':'AI 参考标注',judge:external?'导入 · '+external.model:'规则模拟 v'+($('mode').selectedIndex+1),version:data.version,n,agree,percent:n?Number((100*agree/n).toFixed(1)):null,matrix,groups,rows}
+}
+function render(){
+ report=compute()
+ $('mode').disabled=!!external
+ const rerun=!external&&$('mode').selectedIndex===1
+ if(rerun){
+  $('mode').selectedIndex=0
+  const base=compute()
+  $('mode').selectedIndex=1
+  report.delta={fixed:[],regressed:[]}
+  for(const row of report.rows){
+   const old=base.rows.find(r=>r.id===row.id)
+   if(old.pattern&&!row.pattern)report.delta.fixed.push(row.id)
+   if(!old.pattern&&row.pattern)report.delta.regressed.push(row.id)
+  }
+ }
+ const {source,judge,n,agree,percent,matrix:[[tp,fn],[fp,tn]],groups,rows}=report
+ $('meta').innerHTML=`<span class="tag">${esc(judge)} Judge</span>　消费级 AI · 4 个场景　人工已评 ${Object.keys(reviews).length}/20${rerun?`<div class="box note">同集复评 · 核查承诺依据和否定语气　修复 ${report.delta.fixed.length} 条，新增错判 ${report.delta.regressed.length} 条。未做独立验证。</div>`:""}`
+ $('summary').innerHTML=`<div class="card"><div class="line"><h2>标签一致率</h2><small>对照 ${source}</small></div>
+ <div class="metric">${percent??'—'}<span>${n?'%':''}</span></div>
+ <div>${n?agree+' / '+n+' 条一致　·　'+(n-agree)+' 条错判':'请先完成人工盲评'}</div>
+ <div class="bar">${rows.slice().reverse().map(r=>'<i class="'+(r.pattern?'err':'')+'"></i>').join('')}</div>
+ <small>误放 ${fp} 条　 ·　 误拒 ${fn} 条</small></div>
+ <div class="card"><h2>混淆矩阵</h2><div class="matrix"><span>${source==='人工标注'?'人工':'参考'} ↓</span><span>Judge 好</span><span>Judge 差</span>
+ <span>好</span><b>${tp}</b><b class="off">${fn}</b><span>差</span><b class="off">${fp}</b><b>${tn}</b></div><small>4–5 分为好，1–3 分为差</small></div>
+ <div class="card"><div class="line"><h2>错判模式</h2><small>规则归纳 · ${Object.keys(groups).length} 类</small></div>
+ ${Object.entries(groups).sort((a,b)=>b[1].length-a[1].length).map(([k,v],i)=>`<button class="pattern" data-filter="${k}"><em>0${i+1}</em><span>${k}<small>${patterns[k][0]}</small></span><b>${v.length}</b> ›</button>`).join('')||'<p class="empty">暂无错判</p>'}</div>`
+ $('tabs').innerHTML=['全部','错判','一致',...(patterns[filter]?[filter]:[])].map(k=>`<button class="${k===filter?'on':''}" data-filter="${k}">${k} ${k==='错判'?n-agree:k==='全部'?n:k==='一致'?agree:groups[k]?.length||0}</button>`).join('')
+ visible=rows.filter(r=>(!$('scene').value||r.scene===$('scene').value)&&(filter==='全部'||filter===r.kind||filter===r.pattern||filter==='错判'&&r.pattern))
+ $('count').textContent='样本对照 · '+visible.length
+ const key=source==='人工标注'?'人工':'参考'
+ $('rows').innerHTML=`<div class="row head"><span>编号</span><span>场景</span><span>用户提问 / AI 回答</span><span>${key}标注</span><span>Judge</span><span>结果</span><span></span></div>`+(visible.map((r,i)=>`<button class="row" data-index="${i}"><span class="mono">${r.id}</span><span>${r.scene}</span><span class="copy"><strong>${esc(r.prompt)}</strong><small class="preview">${esc(r.answer)}</small></span>${[r.ref,r.judge].map((v,j)=>`<span class="score" data-key="${j?'Judge':key}">${label(v.score)}<small>${v.score}/5</small></span>`).join('')}<span class="state"><span class="${r.pattern?'bad':'ok'}">${r.kind}</span></span><span class="arrow">›</span></button>`).join('')||'<div class="empty">没有匹配的样本</div>')
+}
+function show(title,body){
+ $('title').textContent=title
+ $('content').innerHTML=body
+ $('panel').showModal()
+ $('panel').scrollTop=0
+}
+const pair=r=>`<div class="box"><small>用户提问</small><p>${esc(r.prompt)}</p><small>AI 回答 · 合成样本</small><p>${esc(r.answer)}</p></div>`
+function detail(i){
+ const r=visible[i]
+ show(r.id+'　'+r.scene+'　·　'+r.kind,pair(r)+[r.ref,r.judge].map((v,j)=>`<h3>${esc(j?report.judge+' Judge':report.source)}　${label(v.score)} · ${v.score}/5</h3><p>${esc(v.reason)}</p>`).join('')+
+ (r.pattern?`<div class="box note"><b>${r.pattern} · 归因假设</b><p>${r.kind==='误放'?'差回答被放行':'好回答被拒绝'}。${patterns[r.pattern][1]}</p></div>`:'')+
+ `<div class="line"><button id="prev" ${i===0?'disabled':''}>← 上一条</button>${i+1} / ${visible.length}<button id="next" ${i===visible.length-1?'disabled':''}>下一条 →</button></div>`)
+ $('prev').onclick=()=>detail(i-1)
+ $('next').onclick=()=>detail(i+1)
+}
+document.querySelector('main').onclick=e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.index!==undefined)detail(+b.dataset.index)
+ if(b.dataset.filter){filter=b.dataset.filter;$('scene').value='';render();if(patterns[filter])$('count').scrollIntoView({block:'center'})}
+}
+$('close').onclick=()=>$('panel').close()
+const rubric=data.rubric.map((x,i)=>`<div>${i+1} 分　${x}</div>`).join('')
+function review(i){
+ const r=samples[i],v=reviews[r.id]
+ show('人工盲评 · '+r.scene+'　'+(i+1)+'/20',pair(r)+`<p>${data.criteria[r.scene]}</p>`+rubric+`<form id="form"><br><select required id="score" aria-label="人工评分"><option value="">请选择分数</option>${data.rubric.map((_,j)=>`<option value="${j+1}" ${v?.score===j+1?'selected':''}>${j+1} 分 · ${label(j+1)}</option>`).join('')}</select><textarea id="reason" required maxlength="800" placeholder="写下判断理由，仅保存在当前浏览器">${esc(v?.reason||'')}</textarea><div class="line"><button type="button" id="back" ${i?'':'disabled'}>上一条</button><button class="primary">${i===19?'保存并查看报告':'保存并继续 →'}</button></div></form>`)
+ $('back').onclick=()=>review(i-1)
+ $('form').onsubmit=e=>{
+  e.preventDefault()
+  const reason=$('reason').value.trim()
+  if(!reason)return alert('请填写理由')
+  reviews[r.id]={score:+$('score').value,reason}
+  try{localStorage.setItem(data.version,JSON.stringify(reviews))}catch{alert('当前浏览器无法保存，关闭前请导出报告')}
+  $('source').selectedIndex=1
+  reset()
+  if(i<19)review(i+1)
+  else $('panel').close()
+ }
+}
+$('review').onclick=()=>review(Math.max(0,samples.findIndex(s=>!reviews[s.id])))
+$('guide').onclick=()=>{
+ show('评分标准 · Consumer v1',`<p>样本与参考标注均为 AI 编写。默认使用关键词规则模拟 Judge，不代表真实模型能力。人工盲评隐藏两侧评分，已看过报告的评审仍可能受其影响。</p>`+rubric+`<div class="box">${Object.entries(data.criteria).map(([k,v])=>`<div><b>${k}</b>　${v}</div>`).join('')}</div><p>一致率 = 双方同判好或同判差的数量 ÷ 当前来源已标注数量。场景与错判筛选只影响列表。误放指差判好，误拒指好判差。</p><p>导入 judge.mjs 生成的结果可重新计算报告，仅本次页面有效。导入文件的模型来源未经平台认证。</p><input type=file id="load" accept=".json"><button id="restore">恢复规则模拟</button>`)
+ $('restore').onclick=()=>{external=null;reset();$('panel').close()}
+ $('load').onchange=async e=>{
+  try{
+   const x=JSON.parse(await e.target.files[0].text())
+   if(x.version!==data.version||typeof x.model!=='string'||!x.model.trim()||Object.keys(x.scores).length!==samples.length||!samples.every(({id})=>{
+    const v=x.scores[id]
+    return Number.isInteger(v.score)&&v.score>=1&&v.score<=5&&typeof v.reason==='string'&&v.reason.trim()
+   }))throw Error()
+   external=x;reset();$('panel').close()
+  }catch{alert('结果无效，请检查数据版本、20 个编号、评分与理由')}
+ }
+}
+$('export').onclick=()=>{
+ const a=document.createElement('a')
+ a.href=URL.createObjectURL(new Blob([JSON.stringify({...report,criteria:data.criteria,rubric:data.rubric,actions:Object.keys(report.groups).map(k=>[k,patterns[k][1]])},null,2)],{type:'application/json'}))
+ a.download='reviews-'+data.version+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+}
+function reset(){filter='全部';$('scene').value='';render()}
+Object.keys(data.criteria).forEach(s=>$('scene').add(new Option(s,s)))
+$('mode').onchange=reset
+$('scene').onchange=render
+$('source').onchange=reset
+render()
+</script></html>
